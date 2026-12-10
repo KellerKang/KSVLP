@@ -29,8 +29,8 @@ The internal checkpoints and datasets are stored separately from the source tree
 The study used Python 3.10 on Linux with CUDA-enabled PyTorch. Run the commands below from the repository root. The dependency list is in [training/requirements.txt](training/requirements.txt).
 
 ```bash
-conda create -n keep python=3.10 -y
-conda activate keep
+conda create -n ksvlp python=3.10 -y
+conda activate ksvlp
 cd training
 python -m pip install -r requirements.txt
 export PYTHONPATH="$PWD/path_open_clip:$PWD"
