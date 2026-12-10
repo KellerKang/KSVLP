@@ -1,0 +1,67 @@
+DATASET:
+  # uni_ts: teacher uses full PIL resized to ViT size (before student RandomCrop); set False to use same tensor as before
+  TEACHER_GLOBAL_VIEW: True
+  IMG_DIR: './train_data/image' 
+  TRAIN_DATA: ''  # TRAIN_DATA: './train_data/pathology_vl_semantic_groups.json'
+  TYPE: 'json'
+  KNOWLEDGE_FILE: './train_data/disease_knowledge_graph.json' # KNOWLEDGE_FILE: './train_data/disease_knowledge_graph.json' 
+  ZEROSHOT_CLS_IMDIR: './test_data/oste' 
+  ZEROSHOT_CLS: './test_data/oste.csv'
+  ZEROSHOT_CLS_PROMPTS: './test_data/oste_prompt.json'
+  ZEROSHOT_RET_IMDIR: './test_data/ARCH_pubmed_images' 
+  ZEROSHOT_RET: './test_data/captionspub.csv'
+  PRELOAD_DATA: False 
+  LABEL_CAP: 'both'
+
+MODEL:
+  # Use HuggingFace PubMedBERT (works on any machine). For local weights, use a path like 'models/PubmedBERT'
+  BERT_PRETRAIN: './models/PubmedBERT' 
+  KNOWLEDGE_BERT: './logsKEEP/save_name/checkpoints/epoch_10.pt'    #./logs02007/save_name/checkpoints/epoch_10.pt  ./models/KNOWLEDGE_BERT/epoch_100.pt
+  RESUME: './logsKEEP/save_name/checkpoints/epoch_latest.pt'   #./logs02007/save_name/checkpoints/epoch_latest.pt
+  NAME: 'ViT-L-16'
+  # use 'uni_ts' to enable student UNI + EMA teacher UNI + local-to-global distillation
+  IMAGE_ENCODER: 'uni'
+  # UNI weights dir (must contain pytorch_model.bin). On AutoDL e.g. ~/autodl-tmp/.../training/models/UNI/
+  PRETRAINED_IMAGE: './models/UNI/'
+  TEXT_EMBED_DIM: 768
+  VISUAL_EMBEDDING_HEAD: True
+  TEXT_EMBEDDING_HEAD: False
+  LOGIT_SCALE: 0.04
+  TEXT_ENCODER: 'bert'
+
+  TYPE: 'hierarchy_metric'
+  PRECISION: 'amp_bf16'
+
+LOSS:
+  SUBTYPE: 'lhp-hn'
+  LOCAL_TO_GLOBAL_WEIGHT: 0.2
+  LOCAL_TO_GLOBAL_TEMP: 0.07
+  # patch | mean — mean: mean-pool student & teacher patches then global–global InfoNCE
+  TEACHER_TARGET_MODE: 'mean'
+  # teacher-student InfoNCE: mask same semantic group false negatives (like VLP mask_contrastive; needs KNOWLEDGE_FILE)
+  LOCAL_TO_GLOBAL_SEMANTIC_MASK: True
+
+DATALOADER:
+  WORKORS: 8
+
+  CAPTION_NUM: 128
+  BATCH_SIZE: 128
+  SEED: 0
+  TEXT_DROP: True
+
+SOLVER:
+  EPOCHS: 10
+  LR_SCHEDULER: 'cosine'
+  FREE_VISUAL_EPOCHS: 1
+  FREE_BERT_EPOCHS: 1
+  TEACHER_TAU: 0.996
+  LR: 1e-5
+  LR_COOLDOWN_END: 1e-7
+  WD: 0.2
+  VAL_FREQUENCY: 100  
+  ZEROSHOT_FREQUENCY: 1
+
+SAVE:
+  OUTPUT_IDR: 'logs'
+  NAME: 'save_name' #'
+  SAVE_MOST_RECENT: True
