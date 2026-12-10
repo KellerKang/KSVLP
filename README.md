@@ -1,6 +1,6 @@
 # KSVLP
 
-**Knowledge Enhanced Vision Language Pretraining in Histopathology**
+**A Knowledge-enhanced Self-distillation Visual-language Pre-trained Foundation Model for Pathology**
 
 Zhihao Kang and Jing Chen
 
