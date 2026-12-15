@@ -96,4 +96,4 @@ Each cell reports Hit@10 / Hit@50 (%). The PubMed subset contains 3,309 pairs an
 We thank the developers of [KEEP](https://github.com/MAGIC-AI4Med/KEEP) and its upstream projects [MI-Zero](https://github.com/mahmoodlab/MI-Zero), [CLAM](https://github.com/mahmoodlab/CLAM) and [OpenCLIP](https://github.com/mlfoundations/open_clip), as well as all researchers whose work has advanced computational pathology, vision–language learning and related fields.
 
 ## Citation
-
+ZHIHAO KANG, Jing Chen. A Knowledge-enhanced Self-distillation Visual-language Pre-trained Foundation Model for Pathology, 14 December 2026, PREPRINT (Version 1) available at Research Square [https://doi.org/10.21203/rs.3.rs-12055734/v1]
